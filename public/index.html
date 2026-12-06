@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1120">
+
+    <meta name="description"
+          content="StateSync Web - Resume your unfinished work across devices.">
+
+    <title>StateSync Web | Work Continuation Platform</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand-row">
+            <div class="brand-symbol">S</div>
+            <div>
+                <h2>StateSync</h2>
+                <p>WORK CONTINUATION</p>
+            </div>
+        </div>
+
+        <div class="profile-box">
+            <span class="small-label">YOUR ACCOUNT</span>
+            <h4 id="userName" class="user-info">
+                Loading...
+            </h4>
+        </div>
+
+        <div class="small-label">WORKSPACE</div>
+
+        <button id="homeBtn">Home</button>
+
+        <button data-type="document">
+            New Document
+        </button>
+
+        <button data-type="dashboard">
+            New Dashboard
+        </button>
+
+        <button data-type="form">
+            New Smart Form
+        </button>
+
+        <div class="sidebar-note">
+            <h4>Work without interruption</h4>
+            <p>
+                Your working state is preserved locally
+                and synchronized when connected.
+            </p>
+        </div>
+
+        <button id="logoutBtn">Logout</button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="page-header">
+
+            <div>
+                <span class="eyebrow">
+                    PERSONAL WORKSPACE
+                </span>
+
+                <h1>My Workspace</h1>
+
+                <p>Continue where you left off.</p>
+            </div>
+
+            <div class="connection-info">
+                <span id="networkStatus">
+                    Connecting...
+                </span>
+
+                <span id="syncStatus"
+                      role="status">
+                    Loading...
+                </span>
+            </div>
+
+        </header>
+
+        <section class="status-grid"
+                 aria-label="Recovery status">
+
+            <article class="status-card">
+                <span class="small-label">
+                    LIVE CONNECTIONS
+                </span>
+                <strong id="deviceCount">
+                    Connected sessions: 0
+                </strong>
+                <p>Active authenticated sessions</p>
+            </article>
+
+            <article class="status-card">
+                <span class="small-label">
+                    OFFLINE QUEUE
+                </span>
+                <strong id="queueCount">
+                    Pending drafts: 0
+                </strong>
+                <p>Changes waiting to synchronize</p>
+            </article>
+
+            <article class="status-card">
+                <span class="small-label">
+                    RECOVERY ENGINE
+                </span>
+                <strong id="offlineReady">
+                    Offline setup pending
+                </strong>
+                <p>Cached application availability</p>
+            </article>
+
+        </section>
+
+        <section id="homeSection">
+
+            <div class="hero">
+
+                <span class="eyebrow">
+                    INTELLIGENT STATE RECOVERY
+                </span>
+
+                <h2>Never lose your working state.</h2>
+
+                <p>
+                    Start on one device, continue on another,
+                    and recover your unfinished work
+                    even after a connection interruption.
+                </p>
+
+                <button id="resumeBtn">
+                    Resume Last Session
+                </button>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Create Workspace</h2>
+                <p>Select the type of work you want to begin.</p>
+            </div>
+
+            <div class="workspace-grid">
+
+                <article class="card">
+
+                    <div class="workspace-icon">
+                        DOC
+                    </div>
+
+                    <h2>Document</h2>
+
+                    <p>
+                        Write notes, reports and unfinished
+                        documents with automatic recovery.
+                    </p>
+
+                    <button data-type="document">
+                        Create Document
+                    </button>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="workspace-icon">
+                        DATA
+                    </div>
+
+                    <h2>Dashboard</h2>
+
+                    <p>
+                        Preserve selected components,
+                        calculations and dashboard settings.
+                    </p>
+
+                    <button data-type="dashboard">
+                        Create Dashboard
+                    </button>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="workspace-icon">
+                        FORM
+                    </div>
+
+                    <h2>Smart Form</h2>
+
+                    <p>
+                        Restore partially completed forms
+                        and continue your workflow.
+                    </p>
+
+                    <button data-type="form">
+                        Create Smart Form
+                    </button>
+
+                </article>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>My Saved Workspaces</h2>
+                <p>Open an existing workspace and resume.</p>
+            </div>
+
+            <div id="workspaceList"
+                 class="workspace-list">
+                Loading workspaces...
+            </div>
+
+        </section>
+
+        <section id="editor"
+                 class="editor"
+                 hidden>
+
+            <div class="editor-header">
+
+                <h2 id="editorHeading">
+                    Workspace
+                </h2>
+
+                <p id="versionInfo"></p>
+
+            </div>
+
+            <label for="workspaceTitle">
+                Workspace Title
+            </label>
+
+            <input id="workspaceTitle"
+                   maxlength="150"
+                   placeholder="Enter workspace title">
+
+            <label for="workspaceContent">
+                Unfinished Work
+            </label>
+
+            <textarea id="workspaceContent"
+                      placeholder="Continue your work here...">
+</textarea>
+
+            <div id="dashboardOptions" hidden>
+
+                <h3>Dashboard Settings</h3>
+
+                <label for="selectedComponent">
+                    Selected Component
+                </label>
+
+                <select id="selectedComponent">
+                    <option>Revenue Chart</option>
+                    <option>Sales Chart</option>
+                    <option>Customer Analytics</option>
+                </select>
+
+                <div class="field-grid">
+
+                    <div>
+                        <label for="amount">Amount</label>
+                        <input id="amount" type="number">
+                    </div>
+
+                    <div>
+                        <label for="quantity">Quantity</label>
+                        <input id="quantity" type="number">
+                    </div>
+
+                </div>
+
+                <div class="total-box">
+                    <span>Calculated Total</span>
+                    <strong id="total">0</strong>
+                </div>
+
+            </div>
+
+            <div id="formOptions" hidden>
+
+                <h3>Form Information</h3>
+
+                <label for="formName">Name</label>
+                <input id="formName">
+
+                <label for="formEmail">Email</label>
+                <input id="formEmail" type="email">
+
+                <label for="formCourse">Course</label>
+                <input id="formCourse">
+
+            </div>
+
+            <label for="workflowStage">
+                Workflow Stage
+            </label>
+
+            <select id="workflowStage">
+                <option value="1">Stage 1 - Draft</option>
+                <option value="2">Stage 2 - Edit</option>
+                <option value="3">Stage 3 - Review</option>
+            </select>
+
+            <p id="saveStatus" role="status"></p>
+
+            <div id="conflictPanel"
+                 class="notice"
+                 hidden>
+
+                <h3>Synchronization Conflict</h3>
+
+                <p id="conflictMessage"></p>
+
+                <div class="compare-grid">
+
+                    <div>
+                        <h4>My Version</h4>
+                        <pre id="localPreview"></pre>
+                    </div>
+
+                    <div>
+                        <h4>Server Version</h4>
+                        <pre id="serverPreview"></pre>
+                    </div>
+
+                </div>
+
+                <div class="editor-actions">
+
+                    <button id="keepMine">
+                        Keep Mine
+                    </button>
+
+                    <button id="keepServer">
+                        Keep Server
+                    </button>
+
+                    <button id="mergeBtn">
+                        Merge Non-conflicting Fields
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="editor-actions">
+
+                <button id="saveBtn" class="save-btn">
+                    Sync Now
+                </button>
+
+                <button id="historyBtn">
+                    Version History
+                </button>
+
+                <button id="homeEditorBtn">
+                    Back to Home
+                </button>
+
+            </div>
+
+            <div id="historyPanel"
+                 class="notice history-panel"
+                 hidden>
+
+                <h3>Version History</h3>
+
+                <div id="historyList"></div>
+
+                <button id="closeHistory">
+                    Close History
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <strong>StateSync Web</strong>
+            <p>
+                State recovery · Real-time synchronization ·
+                Offline continuity
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/storage.js"></script>
+<script src="/app.js"></script>
+
+</body>
+</html>

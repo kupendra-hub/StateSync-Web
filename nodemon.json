@@ -1,0 +1,15 @@
+{
+    "watch": [
+        "server.js",
+        "config",
+        "routes",
+        "middleware",
+        ".env"
+    ],
+    "ignore": [
+        "public/**",
+        "node_modules/**"
+    ],
+    "ext": "js,json,env",
+    "delay": "1500ms"
+}
